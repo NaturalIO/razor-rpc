@@ -215,11 +215,12 @@ impl ReqHead {
 
     #[inline]
     pub fn get_action(&self) -> Result<i32, i32> {
-        if self.action & U32_HIGH_MASK == 0 {
-            Ok(self.action.get() as i32)
+        let action = self.action.get();
+        if action & U32_HIGH_MASK == 0 {
+            Ok(action as i32)
         } else {
-            let action_len = self.action ^ U32_HIGH_MASK;
-            Err(action_len.get() as i32)
+            let action_len = action ^ U32_HIGH_MASK;
+            Err(action_len as i32)
         }
     }
 }
